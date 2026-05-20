@@ -47,4 +47,83 @@ https://nextjs.org/docs/messages/module-not-found
  ✓ Compiled /favicon.ico in 463ms
  GET /favicon.ico 500 in 524ms
 
+---------------------------------------------------------
+0.531Z [INFO]: # Retrieving cache...
+
+12
+
+2026-05-20T03:59:10.572Z [INFO]: # Retrieved cache
+
+13
+
+2026-05-20T03:59:15.233Z [INFO]: ## Starting Backend Build
+
+14
+
+                                 ## Checking for associated backend environment...
+
+15
+
+                                 ## No backend environment association found, continuing...
+
+16
+
+                                 ## Completed Backend Build
+
+17
+
+2026-05-20T03:59:15.241Z [INFO]: {"backendDuration": 0}
+
+18
+
+                                 ## Starting Frontend Build
+
+19
+
+                                 # Starting phase: preBuild
+
+20
+
+                                 # Executing command: npm ci --cache .npm --prefer-offline
+
+21
+
+2026-05-20T03:59:31.797Z [WARNING]: npm error code EUSAGE
+
+22
+
+2026-05-20T03:59:31.804Z [WARNING]: npm error
+
+23
+
+                                    npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+
+24
+
+                                    npm error
+
+25
+
+                                    npm error Invalid: lock file's picomatch@2.3.2 does not satisfy picomatch@4.0.4
+
+26
+
+                                    npm error Missing: picomatch@2.3.2 from lock file
+
+27 npm error
+28 npm error Clean install a project
+29 npm error
+30 npm error Usage:
+31 npm error npm ci
+32 npm error
+33 npm error Options:
+34 npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+35 npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+36 npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+37 npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+38 npm error [--no-bin-links] [--no-fund] [--dry-run]
+39  npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+原因：package.json 和 package-lock.json 不一致
+解决 ：删掉 package-lock.json 和node_modules ，npm install
+
 
