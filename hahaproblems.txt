@@ -1,0 +1,50 @@
+1.无法打包因为版本并不匹配。
+先找node 和npm 的位置，where node/where npm ;   
+查看版本。 node -v/npm -v;  npm 6.xx,node 23.xx
+2.外网连接不上。
+ ✓ Finished writing to disk in 34ms
+Turbopack build encountered 2 warnings:
+[next]/internal/font/google/geist_a71539c9.module.css
+Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap.
+[next]/internal/font/google/geist_mono_8d43a2aa.module.css Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap.
+> Build error occurred[Error: Turbopack build failed with 2 errors:[next]/internal/font/google/geist_a71539c9.module.css 
+next/font: error:Failed to fetch `Geist` from Google Fonts.[next]/internal/font/google/geist_mono_8d43a2aa.module.css next/font: error:Failed to fetch `Geist Mono` from Google Fonts.]
+
+npm install geist
+然后改src/app/layout.tsx 文件：next/font/local 不要：next/font/google  //生产环境更稳定。
+把node_modules/geist/dist/fonts/文件复制到文件夹/public/front。
+Geist-Regular.woff2
+GeistMono-Regular.woff2
+
+-------------------------------------
+
+./src/app/layout.tsx
+Module not found: Can't resolve 'next/font/local/target.css'
+missing field `src` at line 1 column 88
+
+Debug info:
+- Execution of <ModuleAssetContext as AssetContext>::resolve_asset failed
+- Execution of resolve failed
+- Execution of <NextFontLocalResolvePlugin as BeforeResolvePlugin>::before_resolve failed
+- Execution of *get_font_fallbacks failed
+- Execution of font_options_from_query_map failed
+- missing field `src` at line 1 column 88
+    at arguments[0]
+         |                                                                                        v
+       1 + {"path":"layout.tsx","import":"Geist_Mono","arguments":[{"variable":"--font-geist-mono"}],"variableName":"geistMono"}
+         |                                                                                        ^
+Import map: aliased to module 'next' with subpath '/font/local/target.css' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 1745ms
+ GET /haha 500 in 5931ms
+ ✓ Compiled /favicon.ico in 463ms
+ GET /favicon.ico 500 in 524ms
+
+
